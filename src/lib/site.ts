@@ -9,8 +9,8 @@ export const SITE = {
   url: "https://rinsoft.cloud",
   demoUrl: "https://demo.erp.rinsoft.cloud/demo",
   locale: "en_PH",
-  email: "sales@rinsoft.com",
-  phone: "+63 900 000 0000",
+  email: "narbajajc@gmail.com",
+  phone: "+63 946 358 8376",
   description:
     "RinSoft ERP is an all-in-one cloud ERP software for Philippine businesses — inventory, accounting, point of sale (POS), HR & payroll, purchasing, and BIR-ready reports in one system.",
   tagline: "The All-in-One Cloud ERP for Growing Philippine Businesses",

@@ -1,17 +1,19 @@
+import Link from "next/link";
 import { Mail, Phone } from "lucide-react";
 import Wordmark from "./Wordmark";
 import { SITE } from "@/lib/site";
 
 const COLS = [
   { title: "Product", links: [
-    { label: "Features", href: "#features" },
-    { label: "Modules", href: "#modules" },
-    { label: "Pricing", href: "#pricing" },
-    { label: "FAQ", href: "#faq" },
+    { label: "Features", href: "/#features" },
+    { label: "Modules", href: "/modules" },
+    { label: "Pricing", href: "/pricing" },
+    { label: "FAQ", href: "/#faq" },
   ]},
   { title: "Company", links: [
-    { label: "Get a Quotation", href: "#quote" },
-    { label: "Contact Sales", href: `mailto:${SITE.email}` },
+    { label: "About", href: "/about" },
+    { label: "Contact", href: "/contact" },
+    { label: "Get a Quotation", href: "/pricing#quote" },
   ]},
 ];
 
@@ -41,7 +43,7 @@ export default function Footer() {
             <ul className="mt-4 space-y-2.5 text-sm">
               {c.links.map((l) => (
                 <li key={l.label}>
-                  <a href={l.href} className="text-slate-500 transition hover:text-slate-900">{l.label}</a>
+                  <Link href={l.href} className="text-slate-500 transition hover:text-slate-900">{l.label}</Link>
                 </li>
               ))}
             </ul>

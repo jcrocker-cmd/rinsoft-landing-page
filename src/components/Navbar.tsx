@@ -1,14 +1,16 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import Link from "next/link";
 import { Menu, X } from "lucide-react";
 import Wordmark from "./Wordmark";
 
 const LINKS = [
-  { href: "#features", label: "Features" },
-  { href: "#modules", label: "Modules" },
-  { href: "#pricing", label: "Pricing" },
-  { href: "#faq", label: "FAQ" },
+  { href: "/#features", label: "Features" },
+  { href: "/modules", label: "Modules" },
+  { href: "/pricing", label: "Pricing" },
+  { href: "/about", label: "About" },
+  { href: "/#faq", label: "FAQ" },
 ];
 
 export default function Navbar() {
@@ -31,35 +33,35 @@ export default function Navbar() {
           scrolled ? "shadow-[0_10px_30px_-18px_rgba(16,24,40,0.5)]" : ""
         }`}
       >
-        <a href="#top" aria-label="RinSoft ERP home">
+        <Link href="/" aria-label="RinSoft ERP home">
           <Wordmark />
-        </a>
+        </Link>
 
         <div className="hidden items-center gap-8 md:flex">
           {LINKS.map((l) => (
-            <a
+            <Link
               key={l.href}
               href={l.href}
               className="text-sm font-medium text-slate-600 transition hover:text-slate-900"
             >
               {l.label}
-            </a>
+            </Link>
           ))}
         </div>
 
         <div className="hidden items-center gap-3 md:flex">
-          <a
-            href="#pricing"
+          <Link
+            href="/contact"
             className="rounded-xl px-4 py-2 text-sm font-semibold text-slate-700 transition hover:text-slate-900"
           >
-            Pricing
-          </a>
-          <a
-            href="#quote"
+            Contact
+          </Link>
+          <Link
+            href="/pricing#quote"
             className="rounded-xl bg-[var(--brand-yellow)] px-4 py-2 text-sm font-bold text-slate-900 shadow-[0_10px_24px_-10px_rgba(245,166,35,0.7)] transition hover:brightness-105"
           >
             Get Quotation
-          </a>
+          </Link>
         </div>
 
         <button
@@ -77,22 +79,29 @@ export default function Navbar() {
         <div className="mx-auto mt-2 max-w-6xl px-4 md:hidden">
           <div className="glass-light flex flex-col gap-1 rounded-2xl p-3 shadow-lg">
             {LINKS.map((l) => (
-              <a
+              <Link
                 key={l.href}
                 href={l.href}
                 onClick={() => setOpen(false)}
                 className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100"
               >
                 {l.label}
-              </a>
+              </Link>
             ))}
-            <a
-              href="#quote"
+            <Link
+              href="/contact"
+              onClick={() => setOpen(false)}
+              className="rounded-xl px-4 py-3 text-sm font-medium text-slate-700 hover:bg-slate-100"
+            >
+              Contact
+            </Link>
+            <Link
+              href="/pricing#quote"
               onClick={() => setOpen(false)}
               className="mt-1 rounded-xl bg-[var(--brand-yellow)] px-4 py-3 text-center text-sm font-bold text-slate-900"
             >
               Get Quotation
-            </a>
+            </Link>
           </div>
         </div>
       )}
